@@ -5,6 +5,7 @@ on:
     branches: [ master ]
   pull_request:
     branches: [ master ]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -23,6 +24,13 @@ jobs:
 
     - name: Assemble release APK
       run: ./gradlew assembleRelease
+
+    - name: Upload release APK
+      uses: actions/upload-artifact@v7
+      with:
+        name: osu-droid-release-apk
+        path: build/outputs/apk/release/*.apk
+        if-no-files-found: error
 
   unit-test:
     name: Unit Tests
